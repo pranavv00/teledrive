@@ -1,0 +1,21 @@
+{
+  "name": "@teledrive/crypto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "argon2": "^0.41.1"
+  },
+  "devDependencies": {
+    "@teledrive/config": "workspace:*",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,21 @@
+export { TeleDriveClient } from './client.js';
+export type {
+  User,
+  FileItem,
+  Folder,
+  FolderContents,
+  BreadcrumbItem,
+  Share,
+  Tag,
+  AuthTokens,
+  LoginResponse,
+  SessionInfo,
+  StorageUsage,
+  SearchResult,
+  UploadProgress,
+  Device,
+  AuditLogEntry,
+  SyncChange,
+  ApiError,
+  PaginatedResponse,
+} from './types.js';

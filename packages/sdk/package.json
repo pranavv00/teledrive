@@ -1,0 +1,20 @@
+{
+  "name": "@teledrive/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@teledrive/config": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

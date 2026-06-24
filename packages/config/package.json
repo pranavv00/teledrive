@@ -1,0 +1,12 @@
+{
+  "name": "@teledrive/config",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./eslint/base": "./eslint/base.mjs",
+    "./typescript/base": "./typescript/base.json",
+    "./typescript/library": "./typescript/library.json",
+    "./typescript/nextjs": "./typescript/nextjs.json",
+    "./typescript/server": "./typescript/server.json"
+  }
+}

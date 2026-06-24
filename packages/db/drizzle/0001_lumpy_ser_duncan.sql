@@ -1,0 +1,1 @@
+ALTER TABLE "folders" ADD COLUMN "telegram_chat_id" bigint;
