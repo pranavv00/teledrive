@@ -1,190 +1,104 @@
-# 🚀 TeleDrive
+<div align="center">
+  
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram Logo" width="120" />
 
-**Cloud Storage Powered by Telegram**
+  # 🌌 TeleDrive
+  **Infinite Cloud Storage. Powered by Telegram.**
 
-Transform Telegram's unlimited cloud into a modern, Google Drive-like file management experience. Upload, organize, encrypt, and share files — all backed by Telegram's infinite storage.
+  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+  [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org)
+  [![Fastify](https://img.shields.io/badge/Fastify-5-black?logo=fastify)](https://fastify.dev)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+  
+  *TeleDrive transforms your Telegram account into a premium, limitless, and highly optimized personal cloud storage drive. Stop paying for Google Drive or Dropbox.*
+  
+</div>
 
 ---
 
-## ✨ Features
+## ⚡ What makes TeleDrive unique?
 
-| Feature | Description |
+Telegram is a messaging app, but under the hood, it offers **unlimited cloud storage** for its users. TeleDrive harnesses this infrastructure and wraps it in a stunning, modern web interface. 
+
+But it's not just a wrapper. We've engineered TeleDrive to overcome Telegram's native limitations:
+
+- 🚀 **Blazing Fast Streaming Uploads:** Unlike basic bots that buffer files into memory, TeleDrive streams your uploads directly through a high-performance Fastify backend using an 8-worker concurrent upload pipeline. Your files are uploaded at the maximum speed your connection allows.
+- 🧩 **Auto-Chunking for Massive Files:** Telegram limits file sizes (2GB for free users, 4GB for premium). TeleDrive automatically and transparently chunks massive files, uploading them in pieces and seamlessly stitching them back together when you download or stream them.
+- 📁 **True Virtual Filesystem:** Telegram has no concept of "folders." TeleDrive implements a complete virtual filesystem in PostgreSQL, giving you nested folders, breadcrumbs, and instant search capabilities.
+- 🔒 **Ironclad Security:** Your Telegram session is encrypted using military-grade `AES-256-GCM` before it ever touches the database. 
+
+## 💎 Premium Features (For Free)
+
+| ✨ Feature | 📝 Description |
 |---------|-------------|
-| 📁 **Virtual Filesystem** | Folders, subfolders, breadcrumbs — Telegram has no folders, but TeleDrive does |
-| ⬆️ **Auto-Chunking** | Files > 2GB automatically split and merge transparently |
-| 🔐 **E2E Encryption** | Optional AES-256-GCM with Argon2id key derivation |
-| 🔗 **Share Links** | Password-protected, expiring, download-limited share links |
-| 🔍 **Instant Search** | Search by name, extension, tags, date, size |
-| 🌗 **Dark/Light Mode** | Beautiful UI inspired by Linear, Raycast, Google Drive |
-| 🖥️ **Cross-Platform** | Web + Windows + macOS via Tauri 2 |
-| 📱 **PWA Support** | Install as a progressive web app on any device |
-| 🔄 **Desktop Sync** | Watch folders and auto-sync changes |
-| 📊 **Storage Analytics** | Visual breakdown of storage by file type |
+| ♾️ **Unlimited Storage** | Store 10GB or 10TB. It's all free, backed by Telegram's distributed cloud. |
+| 🎬 **Native Media Streaming** | Stream 4K videos, view PDFs, and listen to music directly in the browser without downloading the full file first. |
+| 🔐 **E2E Encryption** | Optional client-side encryption ensures that even Telegram can't read your files. |
+| 🔗 **Secure Sharing** | Generate password-protected, expiring share links for any file or folder. |
+| 🌗 **Stunning UI** | A gorgeous, glassmorphic interface inspired by the best modern design systems. Built with Next.js 15, Tailwind, and Framer Motion. |
 
-## 🏗️ Architecture
+---
 
-```
-teledrive/
-├── apps/
-│   ├── web/          # Next.js 15 (React 19, Tailwind, shadcn/ui)
-│   ├── server/       # Fastify 5 (REST API, WebSocket, BullMQ)
-│   └── desktop/      # Tauri 2 (Rust backend, native sync)
-├── packages/
-│   ├── db/           # Drizzle ORM + PostgreSQL schema
-│   ├── sdk/          # API client + shared TypeScript types
-│   ├── crypto/       # AES-256-GCM, Argon2, SHA-256
-│   └── config/       # Shared ESLint, TypeScript, Prettier
-├── docker/           # Dockerfiles, Compose, NGINX
-└── docs/             # Architecture, API, deployment docs
-```
+## 🏗️ The Stack
 
-## 🛠️ Tech Stack
+TeleDrive is a modern monorepo built for extreme performance and scalability:
 
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | Next.js 15, React 19, TypeScript, Tailwind CSS 3, shadcn/ui |
-| **State** | Zustand, TanStack Query |
-| **Backend** | Fastify 5, TypeScript, Zod |
-| **Database** | PostgreSQL 16, Drizzle ORM |
-| **Cache/Queue** | Redis 7, BullMQ |
-| **Storage** | Telegram Cloud (MTProto via GramJS) |
-| **Desktop** | Tauri 2, Rust |
-| **Auth** | Telegram MTProto, JWT, Refresh Token Rotation |
-| **Encryption** | AES-256-GCM, Argon2id |
-| **Deploy** | Docker, NGINX, GitHub Actions |
+*   **Frontend:** Next.js 15 (React 19), Tailwind CSS, Framer Motion, Zustand
+*   **Backend:** Fastify 5, GramJS (Telegram MTProto), Node.js Streams
+*   **Database:** PostgreSQL 16 managed via Drizzle ORM
+*   **Caching & Sessions:** Redis 7
 
-## 🚀 Quick Start
+---
+
+## 🚀 Get Started in 60 Seconds
 
 ### Prerequisites
-
-- Node.js ≥ 20
-- pnpm ≥ 9
+- Node.js >= 20
+- pnpm >= 9
 - Docker & Docker Compose
-- Telegram API credentials from [my.telegram.org](https://my.telegram.org)
+- Telegram API credentials (get them instantly from [my.telegram.org](https://my.telegram.org))
 
-### Setup
-
+### 1. Clone & Configure
 ```bash
-# Clone the repository
-git clone https://github.com/your-org/teledrive.git
+git clone https://github.com/pranavv00/teledrive.git
 cd teledrive
 
-# Copy environment file
+# Copy the example environment file
 cp .env.example .env
-# Edit .env with your Telegram API credentials
+```
+*Edit your `.env` file to include your Telegram API credentials and secure secrets.*
 
-# Start infrastructure (Postgres + Redis)
+### 2. Boot the Infrastructure
+We use Docker to instantly spin up Postgres and Redis:
+```bash
 docker compose -f docker/docker-compose.yml up -d postgres redis
+```
 
-# Install dependencies
+### 3. Install & Run
+```bash
 pnpm install
-
-# Run database migrations
 pnpm db:push
-
-# Start development servers
 pnpm dev
 ```
+🎉 **Your infinite cloud is now live at `http://localhost:3000`**
 
-The app will be available at:
-- **Web**: http://localhost:3000
-- **API**: http://localhost:4000
-- **API Docs**: http://localhost:4000/docs
+---
 
-### Docker (Production)
+## 🐳 Production Deployment
 
+Ready to host this on your own server? TeleDrive is fully containerized. 
+
+Simply run:
 ```bash
-# Build and start all services
-docker compose -f docker/docker-compose.yml up -d
-
-# Access at http://localhost
+cd docker
+docker compose up -d --build
 ```
+This will spin up the entire stack, including an NGINX reverse proxy ready for your domain and SSL certificates. 
 
-## 📐 Database Schema
+---
 
-12 normalized tables covering:
-- **Users** — Telegram identity, storage tracking, encryption settings
-- **Sessions** — Encrypted MTProto sessions, device tracking, trust management
-- **Folders** — Virtual filesystem with materialized paths
-- **Files** — Metadata, Telegram message references, chunking state
-- **Chunks** — Per-chunk Telegram message IDs and checksums
-- **File Versions** — Version history with independent storage references
-- **Shares** — Permission-based sharing with password protection and expiry
-- **Tags** — User-defined tags with file/folder junction tables
-- **Audit Logs** — Comprehensive action logging with JSONB metadata
-- **Sync Queue** — Device sync operations with conflict detection
-- **Devices** — Registered sync-capable devices
-- **Notifications** — Typed notification system
-- **Recent Files** — Access tracking for quick access
-
-## 🔒 Security
-
-- **Authentication**: Telegram MTProto with encrypted session storage
-- **Authorization**: JWT with refresh token rotation
-- **Encryption**: Optional AES-256-GCM with Argon2id key derivation
-- **Transport**: HTTPS/WSS, CORS, CSRF double-submit cookies
-- **API**: Rate limiting (Redis-backed), Zod validation, SQL injection prevention
-- **Headers**: CSP, HSTS, X-Frame-Options, X-Content-Type-Options
-- **Checksums**: SHA-256 verification at chunk and file level
-- **Sessions**: Device management, trusted devices, session revocation
-- **Audit**: Comprehensive logging of all user actions
-
-## 📝 API Endpoints
-
-### Auth
-```
-POST /api/v1/auth/telegram          — Login Widget callback
-POST /api/v1/auth/mtproto/init      — Send verification code
-POST /api/v1/auth/mtproto/verify    — Verify code & establish session
-POST /api/v1/auth/refresh           — Refresh access token
-POST /api/v1/auth/logout            — Logout current device
-GET  /api/v1/auth/sessions          — List active sessions
-```
-
-### Files
-```
-POST /api/v1/files/upload           — Upload file (auto-chunking)
-GET  /api/v1/files/:id              — Get file metadata
-GET  /api/v1/files/:id/download     — Download file (auto-merge)
-PATCH /api/v1/files/:id             — Update metadata
-DELETE /api/v1/files/:id            — Move to trash
-POST /api/v1/files/:id/favorite     — Toggle favorite
-GET  /api/v1/files/recent           — Recent files
-```
-
-### Folders
-```
-POST /api/v1/folders                — Create folder
-GET  /api/v1/folders/root           — Root folder contents
-GET  /api/v1/folders/:id            — Folder contents + breadcrumb
-```
-
-### Search & Sharing
-```
-GET  /api/v1/search?q=...          — Full-text search with filters
-POST /api/v1/shares                 — Create share link
-GET  /api/v1/shares/:token          — Access shared resource
-```
-
-## 🧪 Testing
-
-```bash
-pnpm test          # Unit + integration tests
-pnpm test:e2e      # End-to-end tests (Playwright)
-pnpm typecheck     # TypeScript type checking
-pnpm lint          # ESLint
-pnpm format:check  # Prettier
-```
-
-## 📦 Deployment
-
-See [docs/deployment.md](docs/deployment.md) for full deployment guide including:
-- Docker Compose production setup
-- NGINX SSL configuration
-- Environment variable reference
-- Horizontal scaling guide
-- Monitoring with Prometheus + Grafana
+## 🤝 Contributing
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/pranavv00/teledrive/issues).
 
 ## 📄 License
-
-MIT
+MIT License - use it, modify it, break it, fix it!
